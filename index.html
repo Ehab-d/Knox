@@ -6,6 +6,9 @@
 <title>مشروعي</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#2f6fed">
 <style>
 :root{color-scheme:light dark}
 body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:1rem;font-family:system-ui,sans-serif}
@@ -15,5 +18,12 @@ img{width:96px;height:96px}
 <body>
 <img src="favicon.png" alt="أيقونة الموقع">
 <h1>قريباً</h1>
+<button id="install" hidden>تثبيت التطبيق</button>
+<script>
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+let ask;const b=document.getElementById("install");
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;b.hidden=false});
+b.onclick=async()=>{await ask.prompt();b.hidden=true};
+</script>
 </body>
 </html>
